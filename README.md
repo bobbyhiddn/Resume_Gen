@@ -51,6 +51,31 @@ python build_resume.py raw/your_resume.md raw/your_portrait.jpg
 
 The generated PDF will be saved to the `pdf/` directory.
 
+### Audience versions
+
+Fence any part of the resume that one audience should not see:
+
+```markdown
+<!-- omit:internal -->
+
+## Founder
+...
+
+<!-- /omit -->
+```
+
+Then build that audience's copy with `--omit`:
+
+```
+python build_resume.py raw/your_resume.md raw/Portrait.jpg --omit internal --out pdf/Micah_Longmire-internal.pdf
+```
+
+The markers are HTML comments, so the main build ignores them.
+
+### Role versions
+
+A resume tailored to one role goes in `raw/variants/<name>.md` and builds to `pdf/variants/<name>.pdf`. The build picks the main resume only from `raw/*.md`, so a variant never replaces it, and variants are not published to the Pages site.
+
 ## 📝 Markdown Format
 
 Your markdown resume should follow this general structure:
@@ -102,7 +127,7 @@ The script processes your markdown resume by:
 
 ## 🎨 Customization
 
-The LaTeX template can be customized by modifying the `template_content` variable in `build_resume.py`. You can adjust:
+The LaTeX template lives in `template.tex`. You can adjust:
 
 - Font sizes and styles
 - Margins and spacing

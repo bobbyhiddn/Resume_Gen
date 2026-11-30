@@ -1,10 +1,10 @@
 % Micah Longmire
-% Classified AI Lead, AFS Mission Systems Sector • Chattanooga, TN | mlmicahlongmire@gmail.com | github.com/bobbyhiddn | linkedin.com/in/micah-longmire
-% Updated: 2026-11-12
+% Secure Cloud AI Lead, Accenture Federal Services • Chattanooga, TN | mlmicahlongmire@gmail.com | github.com/bobbyhiddn | linkedin.com/in/micah-longmire
+% Updated: 2026-11-30
 
 # Professional Summary
 
-Classified AI Lead for the Secure Cloud Platforms sector and agent systems architect. I set the sector's AI strategy and lead the engineering of an emergent persistent agent framework, built and maintained with a team of engineers for classified cloud programs. My core craft is systems engineering at production scale, paired with cloud architecture and rapid automation of infrastructure via configuration as code. My strategic value is customer facing: I whiteboard abstract architectures with stakeholders in the room, then carry those designs to delivery over aggressive timelines. Record includes 10+ DevOps and platform teams, tracked initiatives over roadmaps, and capture strategy work on sole-source awards totaling more than $100M.
+Secure Cloud AI Lead at Accenture Federal Services and agent systems architect. I set AI strategy for the Secure Cloud Platforms sector and lead the engineering of an emergent persistent agent framework, built and maintained with a team of engineers for classified cloud programs. My core craft is systems engineering at production scale, paired with cloud architecture and rapid automation of infrastructure via configuration as code. My strategic value is customer facing: I whiteboard abstract architectures with stakeholders in the room, then carry those designs to delivery over aggressive timelines. Record includes 10+ DevOps and platform teams, tracked initiatives over roadmaps, and capture strategy work on sole-source awards totaling more than $100M.
 
 # Core Competencies
 
@@ -54,7 +54,7 @@ Classified AI Lead for the Secure Cloud Platforms sector and agent systems archi
 
 # Professional Experience
 
-## Classified AI Lead
+## Secure Cloud AI Lead
 
 **Accenture Federal Services** – Chattanooga, TN _(Jul 2026 – Present)_
 
@@ -141,7 +141,9 @@ Classified AI Lead for the Secure Cloud Platforms sector and agent systems archi
 - Produced multimedia content for nationwide distribution; interviewed senior military and state leadership
 - Led video production from scripting to editing for public affairs, training, and executive communication
 
-# Independent Research & Ventures
+# Independent Research & Projects
+
+<!-- omit:internal -->
 
 ## Founder
 
@@ -150,6 +152,8 @@ Classified AI Lead for the Secure Cloud Platforms sector and agent systems archi
 - CrewPort: a live marketplace where agent crews are hired under contract, with credit-based payments and Stripe-verified operators
 - Diskuss: an agent evaluation arena running graded tests and head-to-head bouts, rated with Glicko-2
 - Legate Studio: a personal knowledge platform backing long-running agent memory and research
+
+<!-- /omit -->
 
 ## Author & Researcher
 
@@ -173,6 +177,10 @@ Classified AI Lead for the Secure Cloud Platforms sector and agent systems archi
 
 Available upon request.
 
+<!-- omit:internal -->
+
 ---
 
 [View this resume online](https://bobbyhiddn.github.io/Resume_Gen)
+
+<!-- /omit -->

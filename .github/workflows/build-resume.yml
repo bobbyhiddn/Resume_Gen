@@ -50,6 +50,20 @@ jobs:
         run: |
           python build_resume.py "${{ steps.find-resume.outputs.resume_file }}" raw/Portrait.jpg
 
+      - name: Build internal and role versions
+        run: |
+          # Internal copy: the same source with <!-- omit:internal --> blocks
+          # removed (outside ventures, link to the public portfolio).
+          python build_resume.py "${{ steps.find-resume.outputs.resume_file }}" raw/Portrait.jpg \
+            --omit internal --out pdf/Micah_Longmire-internal.pdf
+          # Role versions: each raw/variants/<name>.md builds to
+          # pdf/variants/<name>.pdf. They are not published to the Pages site.
+          shopt -s nullglob
+          for variant in raw/variants/*.md; do
+            name=$(basename "$variant" .md)
+            python build_resume.py "$variant" raw/Portrait.jpg --out "pdf/variants/${name}.pdf"
+          done
+
       - name: Rename PDF with date
         id: dated-pdf
         run: |
@@ -72,7 +86,7 @@ jobs:
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add pdf/resume.pdf pdf/Micah_Longmire-*.pdf docs/resume.pdf docs/Micah_Longmire-*.pdf
+          git add pdf docs/resume.pdf docs/Micah_Longmire-*.pdf
           git diff --staged --quiet || git commit -m "Auto-generate resume PDF and update GitHub Pages"
           git pull --rebase origin main
           git push

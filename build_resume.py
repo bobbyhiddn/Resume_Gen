@@ -27,6 +27,21 @@ def assert_jpeg(portrait_file: Path) -> None:
         )
 
 
+def strip_omitted(md_content: str, tags) -> str:
+    """Drop blocks fenced as <!-- omit:TAG --> ... <!-- /omit --> for each tag.
+
+    This keeps one resume source and builds audience versions from it, for
+    example an internal copy without outside ventures. Markers for tags that
+    are not omitted are HTML comments, which pandoc drops from the PDF.
+    """
+    for tag in tags:
+        if not re.fullmatch(r"[\w-]+", tag):
+            raise ValueError(f"Omit tag must be letters, digits, - or _: {tag}")
+        pattern = r"<!--\s*omit:" + re.escape(tag) + r"\s*-->.*?<!--\s*/omit\s*-->\n?"
+        md_content = re.sub(pattern, "", md_content, flags=re.DOTALL)
+    return md_content
+
+
 def latex_escape(text: str) -> str:
     replacements = {
         "\\": r"\textbackslash{}",
@@ -48,8 +63,8 @@ def parse_header(md_content: str):
     if not metadata_match:
         return (
             "Micah Longmire",
-            "Program Technical Lead / AI & Automation Product Manager",
-            "Roy, UT | mlmicahlongmire@gmail.com | github.com/bobbyhiddn | linkedin.com/in/micah-longmire",
+            "Secure Cloud AI Lead, Accenture Federal Services",
+            "Chattanooga, TN | mlmicahlongmire@gmail.com | github.com/bobbyhiddn | linkedin.com/in/micah-longmire",
         )
 
     author_name = metadata_match.group(1).strip()
@@ -59,7 +74,7 @@ def parse_header(md_content: str):
     else:
         title = title_line
         contact_info = (
-            "Roy, UT | mlmicahlongmire@gmail.com | "
+            "Chattanooga, TN | mlmicahlongmire@gmail.com | "
             "github.com/bobbyhiddn | linkedin.com/in/micah-longmire"
         )
     return author_name, title, contact_info
@@ -198,7 +213,7 @@ def find_latest_resume(raw_dir: Path) -> Path:
     return max(files, key=sort_key)
 
 
-def build_resume(md_path, portrait_path):
+def build_resume(md_path, portrait_path, omit=(), out_path="pdf/resume.pdf"):
     md_file = Path(md_path)
     portrait_file = Path(portrait_path)
 
@@ -209,6 +224,7 @@ def build_resume(md_path, portrait_path):
     assert_jpeg(portrait_file)
 
     md_content = md_file.read_text(encoding="utf-8").replace("\u2002", " ")
+    md_content = strip_omitted(md_content, omit)
     author_name, title, contact_info = parse_header(md_content)
     modified_content = rewrite_competencies(md_content)
 
@@ -232,7 +248,7 @@ def build_resume(md_path, portrait_path):
             shutil.copy(portrait_file, target)
             copied_portrait = target
 
-        output_file = Path("pdf/resume.pdf")
+        output_file = Path(out_path)
         output_file.parent.mkdir(parents=True, exist_ok=True)
         pypandoc.convert_file(
             str(temp_md),
@@ -255,15 +271,33 @@ def build_resume(md_path, portrait_path):
     print(f"Resume generated: {output_file.resolve()}")
 
 
+USAGE = """Usage: python build_resume.py <resume.md> <portrait.jpg> [--omit TAG]... [--out PATH]
+       python build_resume.py --latest <raw-directory>"""
+
+
 def main(argv):
     if len(argv) == 3 and argv[1] == "--latest":
         print(find_latest_resume(Path(argv[2])).as_posix())
         return 0
-    if len(argv) != 3:
-        print("Usage: python build_resume.py <resume.md> <portrait.jpg>")
-        print("       python build_resume.py --latest <raw-directory>")
+    args = argv[1:]
+    positional, omit, out_path = [], [], "pdf/resume.pdf"
+    while args:
+        arg = args.pop(0)
+        if arg in ("--omit", "--out"):
+            if not args:
+                print(USAGE)
+                return 1
+            value = args.pop(0)
+            if arg == "--omit":
+                omit.append(value)
+            else:
+                out_path = value
+        else:
+            positional.append(arg)
+    if len(positional) != 2:
+        print(USAGE)
         return 1
-    build_resume(argv[1], argv[2])
+    build_resume(positional[0], positional[1], omit=omit, out_path=out_path)
     return 0
 
 
